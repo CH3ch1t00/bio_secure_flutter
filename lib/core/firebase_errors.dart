@@ -52,6 +52,7 @@ class FirebaseErrors {
         return 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.';
       case 'requires-recent-login':
         return 'Por seguridad, vuelve a iniciar sesión antes de cambiar la contraseña.';
+      case 'network-request-failed':
         return 'Sin conexión. Revisa tu internet.';
       case 'operation-not-allowed':
         return 'El método de inicio de sesión no está habilitado en Firebase Console.';
