@@ -280,6 +280,54 @@ para('1. Inicio de sesión.\n'
      '6. Panel del administrador (métricas, sedes, turnos).\n'
      '7. Historial y exportación CSV.')
 
+heading1('Capturas de la aplicación en funcionamiento')
+
+para('A continuación se muestran pantallas reales de BioSecure Flutter ejecutándose en un '
+     'dispositivo Android (Huawei CLK-LX3), versión release.')
+
+from docx.shared import Inches as _In
+for _img, _cap in [
+    ('docs/screenshots/01_inicio.png', 'Figura 1. Panel principal del empleado (INICIO).'),
+    ('docs/screenshots/02_scan.png', 'Figura 2. Marcado de asistencia (Huella / Facial).'),
+    ('docs/screenshots/03_historial.png', 'Figura 3. Historial de asistencia del empleado.'),
+    ('docs/screenshots/04_ajustes.png', 'Figura 4. Ajustes (tema, notificaciones, contraseña).'),
+]:
+    try:
+        doc.add_picture(_img, width=_In(5.5))
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.first_line_indent = Inches(0)
+        r = p.add_run(_cap)
+        set_run(r, italic=True, size=10)
+    except Exception:
+        pass
+
+doc.add_page_break()
+
+heading1('Capturas del panel de administración')
+
+para('Pantallas reales del módulo de administrador en el mismo dispositivo.')
+
+for _img, _cap in [
+    ('docs/screenshots/admin_dashboard.png', 'Figura 5. Panel del administrador (métricas y gráfico semanal).'),
+    ('docs/screenshots/admin_sedes.png', 'Figura 6. Gestión de sedes con mapa y geocerca.'),
+    ('docs/screenshots/admin_turnos.png', 'Figura 7. Gestión de turnos y asignación de empleados.'),
+    ('docs/screenshots/admin_empleados.png', 'Figura 8. Gestión de empleados.'),
+    ('docs/screenshots/admin_qrscan.png', 'Figura 9. Escaneo QR de empleados.'),
+    ('docs/screenshots/admin_empresa.png', 'Figura 10. Configuración de empresa.'),
+]:
+    try:
+        doc.add_picture(_img, width=_In(5.5))
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.first_line_indent = Inches(0)
+        r = p.add_run(_cap)
+        set_run(r, italic=True, size=10)
+    except Exception:
+        pass
+
+doc.add_page_break()
+
 heading1('Conclusión')
 
 para('BioSecure Flutter permite el control de asistencia biométrica de forma '

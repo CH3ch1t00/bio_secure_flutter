@@ -239,6 +239,76 @@ add_content_slide('Demo sugerida (5 minutos)', [
     '7. Historial y exportación CSV.',
 ])
 
+# Slide de capturas
+slide = prs.slides.add_slide(BLANK)
+bg = slide.background.fill
+bg.solid()
+bg.fore_color.rgb = RGBColor(0xF5, 0xF7, 0xFA)
+tb = slide.shapes.add_textbox(Inches(0.6), Inches(0.4), Inches(12.1), Inches(0.8))
+tf = tb.text_frame
+p = tf.paragraphs[0]
+r = p.add_run()
+r.text = 'Capturas de la app en funcionamiento'
+r.font.size = Pt(30)
+r.font.bold = True
+r.font.color.rgb = GREEN_DARK
+r.font.name = 'Calibri'
+imgs = [
+    ('docs/screenshots/01_inicio.png', 'Panel del empleado'),
+    ('docs/screenshots/02_scan.png', 'Marcado de asistencia'),
+    ('docs/screenshots/03_historial.png', 'Historial'),
+    ('docs/screenshots/04_ajustes.png', 'Ajustes'),
+]
+positions = [(0.6, 1.3), (6.9, 1.3), (0.6, 4.0), (6.9, 4.0)]
+for (path, cap), (x, y) in zip(imgs, positions):
+    try:
+        slide.shapes.add_picture(path, Inches(x), Inches(y), width=Inches(5.8))
+        capbox = slide.shapes.add_textbox(Inches(x), Inches(y + 2.6), Inches(5.8), Inches(0.4))
+        ctf = capbox.text_frame
+        cp = ctf.paragraphs[0]
+        cr = cp.add_run()
+        cr.text = cap
+        cr.font.size = Pt(12)
+        cr.font.color.rgb = GRAY
+        cr.font.name = 'Calibri'
+    except Exception:
+        pass
+
+# Slide de capturas admin
+slide = prs.slides.add_slide(BLANK)
+bg = slide.background.fill
+bg.solid()
+bg.fore_color.rgb = RGBColor(0xF5, 0xF7, 0xFA)
+tb = slide.shapes.add_textbox(Inches(0.6), Inches(0.4), Inches(12.1), Inches(0.8))
+tf = tb.text_frame
+p = tf.paragraphs[0]
+r = p.add_run()
+r.text = 'Capturas del panel de administración'
+r.font.size = Pt(30)
+r.font.bold = True
+r.font.color.rgb = GREEN_DARK
+r.font.name = 'Calibri'
+admin_imgs = [
+    ('docs/screenshots/admin_dashboard.png', 'Panel admin'),
+    ('docs/screenshots/admin_sedes.png', 'Sedes'),
+    ('docs/screenshots/admin_turnos.png', 'Turnos'),
+    ('docs/screenshots/admin_empleados.png', 'Empleados'),
+]
+positions = [(0.6, 1.3), (6.9, 1.3), (0.6, 4.0), (6.9, 4.0)]
+for (path, cap), (x, y) in zip(admin_imgs, positions):
+    try:
+        slide.shapes.add_picture(path, Inches(x), Inches(y), width=Inches(5.8))
+        capbox = slide.shapes.add_textbox(Inches(x), Inches(y + 2.6), Inches(5.8), Inches(0.4))
+        ctf = capbox.text_frame
+        cp = ctf.paragraphs[0]
+        cr = cp.add_run()
+        cr.text = cap
+        cr.font.size = Pt(12)
+        cr.font.color.rgb = GRAY
+        cr.font.name = 'Calibri'
+    except Exception:
+        pass
+
 add_title_slide(
     'Conclusión',
     'BioSecure Flutter permite el control de asistencia biométrica de forma multiplataforma,\n'
